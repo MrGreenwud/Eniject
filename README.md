@@ -9,8 +9,6 @@
 Eniject provides a simple and controlled way to register and resolve dependencies.
 The container is focused on runtime efficiency and explicit lifecycle management.
 
-Dependency registration is performed through factories. Automatic factory generation may be added in the future.
-
 ---
 
 ## Features
@@ -40,7 +38,7 @@ var context = new DependencyContext();
 
 ## Installing Dependencies via Installer
 
-To group registrations, implement the `Installer` interface.
+To registration, implement the `Installer` interface.
 
 ```csharp
 public sealed class GameInstaller : Installer
@@ -206,8 +204,4 @@ In `DEBUG` build, the container tracks the resolution chain and detects cyclic d
 In `RELEASE` build, debugging logic is disabled.
 
 ---
-
-## License
-
-MIT
 
