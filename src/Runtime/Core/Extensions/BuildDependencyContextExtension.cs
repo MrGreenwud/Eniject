@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using NUnit.Framework;
+using UnityEngine.Assertions;
 
 namespace Eniject
 {
@@ -9,12 +9,6 @@ namespace Eniject
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static ScopedContext BuildMappedScope(this DependencyContext context, IDependencyResolver parent)
-        {
-            return context.BuildMappedScope(new Lazy<IDependencyResolver>(() => parent));
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static ScopedContext BuildMappedScope(this DependencyContext context, Lazy<IDependencyResolver> parent)
         {
             return new(context.BuildMapped(), parent);
         }
