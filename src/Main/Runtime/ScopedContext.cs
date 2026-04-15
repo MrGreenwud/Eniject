@@ -6,11 +6,11 @@ namespace Eniject
 {
     public class ScopedContext : IDependencyResolver.Wrapper
     {
-        private readonly IDependencyResolver _parent;
+        private readonly Lazy<IDependencyResolver> _parent;
 
         public ScopedContext(
             IDependencyResolver dependencyResolver,
-            IDependencyResolver parent)
+            Lazy<IDependencyResolver> parent)
             : base(dependencyResolver)
         {
             _parent = parent;
@@ -21,8 +21,8 @@ namespace Eniject
         {
             if (!base.TryResolve(type, key, out object result))
             {
-                Assert.IsNotNull(_parent, $"Dependency of type '{type}' with key '{key}' not found");
-                result = _parent.Resolve(type, key);
+                Assert.IsNotNull(_parent.Value, $"Dependency of type '{type}' with key '{key}' not found");
+                result = _parent.Value.Resolve(type, key);
             }
 
             return result;
@@ -32,7 +32,7 @@ namespace Eniject
         public override bool TryResolve(Type type, uint key, out object result)
         {
             if (!base.TryResolve(type, key, out result))
-                _parent.TryResolve(type, key, out result);
+                _parent.Value.TryResolve(type, key, out result);
 
             return result != null;
         }
